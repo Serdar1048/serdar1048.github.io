@@ -495,8 +495,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p class="text-slate-400 line-clamp-2">${project.tagline || project.description}</p>
                     ${techs.length ? `
                     <div class="mt-4 flex flex-wrap gap-2">
-                        ${techs.slice(0, 4).map(tech => `<span class="px-2 py-1 text-xs font-semibold bg-slate-800 text-slate-300 rounded-lg border border-slate-700">${tech}</span>`).join('')}
-                        ${techs.length > 4 ? `<span class="px-2 py-1 text-xs font-semibold text-slate-500 rounded-lg border border-slate-800" title="${techs.slice(4).join(', ')}">+${techs.length - 4}</span>` : ''}
+                        ${techs.map(tech => `<span class="px-2 py-1 text-xs font-semibold bg-slate-800 text-slate-300 rounded-lg border border-slate-700">${tech}</span>`).join('')}
                     </div>` : ''}
                     <div class="mt-auto pt-5 flex items-center gap-4 text-sm font-medium min-h-[2.75rem]">
                         ${clickable ? `
