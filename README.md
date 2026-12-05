@@ -1,11 +1,10 @@
 # Veri Bilimi Portfolyo Web Sitesi
 
-Modern, minimalist ve yönetimi kolay kişisel portfolyo web sitesi.
+Minimal, CV tarzı kişisel portfolyo web sitesi: hakkımda, deneyimler, projeler ve blog.
 
 ## Özellikler
-- **Kolay Yönetim:** Tüm projeler tek bir `projects.json` dosyasından yönetilir.
+- **Kolay Yönetim:** Projeler `projects.json`, blog yazıları `blog.json` dosyasından yönetilir.
 - **Modern Tasarım:** Tailwind CSS ile şık ve temiz görünüm.
-- **İnteraktif:** Streamlit uygulamalarını site içinde (iframe) çalıştırır.
 - **Duyarlı (Responsive):** Mobil ve masaüstü uyumlu.
 
 ## Kurulum ve Yerel Çalıştırma
@@ -38,11 +37,11 @@ Yeni bir proje eklemek veya mevcut olanı düzenlemek için `projects.json` dosy
   "description": "Kısa açıklama (Kart üzerinde görünür)",
   "image": "Resim URL (https://... veya ./img/resim.jpg)",
   "github": "https://github.com/kullanici/proje",
-  "demo_url": "https://share.streamlit.io/...", 
-  "details": "Markdown benzeri detaylı açıklama. ### Başlık ve - Liste destekler."
+  "technologies": ["Python", "Pandas"],
+  "details": "Markdown formatında proje raporu (Türkçe)",
+  "details_en": "Markdown formatında proje raporu (İngilizce, opsiyonel)"
 }
 ```
-*Not: Streamlit linklerinizin sonuna `?embed=true` eklerseniz daha temiz görünür.*
 
 ## GitHub Pages ile Yayına Alma (Canlıya Çekme)
 

@@ -2,14 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Elements ---
     const grid = document.getElementById('projects-grid');
 
-    // Simulation Elements
-    const simTitle = document.getElementById('sim-title');
-    const simGithub = document.getElementById('sim-github');
-    const detailFrame = document.getElementById('detail-frame');
-    const detailNoDemo = document.getElementById('detail-no-demo');
-    const detailLoader = document.getElementById('detail-loader');
-    const btnViewReport = document.getElementById('btn-view-report');
-    const btnViewReport2 = document.getElementById('btn-view-report-2');
     const searchInput = document.getElementById('project-search'); // Search Input
 
     // Report Elements
@@ -18,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const reportImage = document.getElementById('report-image');
     const reportContent = document.getElementById('report-content');
     const tocContainer = document.getElementById('toc-container');
-    const btnBackToSim = document.getElementById('btn-back-to-sim');
 
     // Global Project Data State
     let currentProjectId = null;
@@ -31,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
         portfolio: document.getElementById('portfolio'),
         about: document.getElementById('about'),
         contact: document.getElementById('contact'),
-        detail: document.getElementById('project-detail'),
         report: document.getElementById('project-report'),
         blog: document.getElementById('blog'),
         'blog-report': document.getElementById('blog-report')
@@ -41,10 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Hide all
         Object.values(sections).forEach(sec => {
             if (sec) sec.classList.add('hidden');
-            // If leaving detail or report, clear iframe source (preserve resources)
-            if ((sectionName !== 'detail' && sectionName !== 'report') && sec === sections.detail) {
-                detailFrame.src = '';
-            }
         });
 
         // Show target
@@ -81,15 +67,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Handle Browser Back Button
     window.onpopstate = (event) => {
         if (event.state && event.state.section) {
-            if (event.state.section === 'detail') {
-                // Re-open simulation if ID is present
-                if (event.state.id) {
-                    openSimulation(event.state.id, false);
-                    return; // Stop here, openSimulation handles showSection
-                }
-            } else if (event.state.section === 'report') {
+            if (event.state.section === 'report') {
                 if (event.state.id) {
                     openReport(event.state.id, false);
+                    return;
+                }
+            } else if (event.state.section === 'blog-report') {
+                if (event.state.id) {
+                    openBlogReport(event.state.id, false);
                     return;
                 }
             }
@@ -101,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (hash.startsWith('#project-')) {
                 const id = parseInt(hash.replace('#project-', ''));
                 if (!isNaN(id)) {
-                    openSimulation(id, false);
+                    openReport(id, false);
                     return;
                 }
             } else if (hash.startsWith('#report-')) {
@@ -478,39 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Blog Loading Error:', error);
         });
 
-    // --- Filtering & Recommender Logic ---
-    window.filterProjects = (category) => {
-        let filtered = [];
-        let isRecommendation = false;
-
-        if (category === 'all') {
-            filtered = allProjects;
-        } else {
-            isRecommendation = true;
-            const keywords = {
-                vision: ["image", "vision", "detection", "yolo", "cnn", "görüntü", "face", "opencv", "segmentation"],
-                prediction: ["prediction", "regression", "price", "forecast", "finance", "stock", "tahmin", "xgboost", "time series", "analysis", "classification"],
-                nlp: ["nlp", "text", "sentiment", "llm", "language", "bert", "gpt", "doğal", "chat"]
-            };
-
-            const targetKeywords = keywords[category] || [];
-
-            filtered = allProjects.filter(p => {
-                const content = (p.title + " " + p.description + " " + (p.technologies || []).join(" ")).toLowerCase();
-                return targetKeywords.some(k => content.includes(k));
-            });
-
-            // Fake "Match Score" for gamification (94% - 99%)
-            filtered = filtered.map(p => ({
-                ...p,
-                matchScore: Math.floor(Math.random() * (99 - 94 + 1)) + 94
-            })).sort((a, b) => b.matchScore - a.matchScore);
-        }
-
-        renderProjects(filtered, isRecommendation);
-    };
-
-    function renderProjects(projects, isRecommendation = false) {
+    function renderProjects(projects) {
         if (!grid) return;
 
         if (projects.length === 0) {
@@ -519,9 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="inline-block p-4 rounded-full bg-slate-100 mb-4">
                         <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
-                    <h3 class="text-lg font-medium text-slate-900">Bu kategoride henüz proje yok.</h3>
-                    <p class="text-slate-500">Çok yakında eklenecek!</p>
-                    <button onclick="filterProjects('all')" class="mt-4 text-primary hover:underline">Tüm projeleri göster</button>
+                    <h3 class="text-lg font-medium text-slate-900">Proje bulunamadı.</h3>
                 </div>`;
             return;
         }
@@ -529,17 +480,11 @@ document.addEventListener('DOMContentLoaded', () => {
         grid.innerHTML = projects.map((project, index) => `
             <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-100 overflow-hidden group cursor-pointer animate-fade-in-up" 
                  style="animation-delay: ${index * 100}ms"
-                 onclick="openSimulation(${project.id})">
+                 onclick="openReport(${project.id})">
                 <div class="h-48 overflow-hidden bg-slate-200 relative">
                     <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
-                    
-                    ${isRecommendation ? `
-                    <div class="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        %${project.matchScore} Eşleşme
-                    </div>
-                    ` : ''}
+
                 </div>
                 <div class="p-6">
                     <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-primary transition-colors">${project.title}</h3>
@@ -776,8 +721,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (hash.startsWith('#project-')) {
             const id = parseInt(hash.replace('#project-', ''));
             if (!isNaN(id)) {
-                openSimulation(id, false);
-                history.replaceState({ section: 'detail', id: id }, '', hash);
+                openReport(id, false);
+                history.replaceState({ section: 'report', id: id }, '', '#report-' + id);
             }
         } else if (hash.startsWith('#report-')) {
             const id = parseInt(hash.replace('#report-', ''));
@@ -798,82 +743,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- STEP 1: Open Simulation View ---
-    // --- STEP 1: Open Simulation View ---
-    // --- STEP 1: Open Simulation View ---
-    window.openSimulation = (id, shouldPushState = true) => {
-        const project = allProjects.find(p => p.id === id);
-        if (!project) {
-            console.error('Project not found:', id);
-            return;
-        }
-
-        currentProjectId = id;
-
-        // Populate Sim Data
-        if (simTitle) simTitle.textContent = project.title;
-
-        // Setup "View Report" button
-        if (btnViewReport) btnViewReport.onclick = () => openReport(id);
-        if (btnViewReport2) btnViewReport2.onclick = () => openReport(id);
-
-        // Setup "View Code" button (GitHub)
-        const btnViewCode = document.getElementById('btn-view-code');
-        if (btnViewCode) {
-            let ghLink = project.github || '#';
-            // Ensure http/s protocol if missing and not just '#'
-            if (ghLink !== '#' && !/^https?:\/\//i.test(ghLink)) {
-                ghLink = 'https://' + ghLink;
-            }
-            btnViewCode.href = ghLink;
-        }
-
-        // Frame
-        if (project.demo_url && (project.demo_url.startsWith('http://') || project.demo_url.startsWith('https://'))) {
-            let finalUrl = project.demo_url;
-            // Fix for Streamlit apps: Append ?embed=true to prevent redirect loops in iframes
-            if ((finalUrl.includes('streamlit.app') || finalUrl.includes('share.streamlit.io'))) {
-                // Ensure embed=true
-                if (!finalUrl.includes('embed=true')) {
-                    finalUrl += finalUrl.includes('?') ? '&embed=true' : '?embed=true';
-                }
-                // Ensure theme=light
-                if (!finalUrl.includes('theme=')) {
-                    finalUrl += '&theme=light';
-                }
-            }
-
-            // Loader Logic
-            if (detailLoader) detailLoader.classList.remove('hidden');
-            detailFrame.classList.add('hidden');
-
-            detailFrame.src = finalUrl;
-
-            detailFrame.onload = () => {
-                if (detailLoader) detailLoader.classList.add('hidden');
-                detailFrame.classList.remove('hidden');
-            };
-
-            detailNoDemo.classList.add('hidden');
-        } else {
-            detailFrame.src = '';
-            detailFrame.classList.add('hidden');
-            detailNoDemo.classList.remove('hidden');
-        }
-
-        showSection('detail', false); // Don't auto-update hash, we handle it below
-        // Add to history only if requested (default true)
-        if (shouldPushState) {
-            history.pushState({ section: 'detail', id: id }, '', '#project-' + id);
-        }
-    };
-
-    // --- STEP 2: Open Report View ---
-    // --- STEP 2: Open Report View ---
+    // --- Open Project Report ---
     window.openReport = (id, shouldPushState = true) => {
         const project = allProjects.find(p => p.id === id);
         if (!project) return;
 
+        currentProjectId = id;
         // Reset Language to TR by default
         currentReportLang = 'tr';
 
@@ -885,18 +760,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             btnLangToggle.classList.add('hidden');
         }
-
-        // Setup Back Button for Report View
-        // If we came here via pushState, Back should pop. 
-        // If we want a dedicated button to go back to simulation:
-        btnBackToSim.onclick = () => {
-            // If history has report state, back() pops it and returns to detail
-            if (history.state && history.state.section === 'report') {
-                history.back();
-            } else {
-                openSimulation(id, true);
-            }
-        };
 
         // Populate Report Data
         const reportTitleTop = document.getElementById('report-title-top');
@@ -934,7 +797,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const nextProject = allProjects[nextIndex];
 
                 nextProjectContainer.innerHTML = `
-                    <div class="cursor-pointer group" onclick="openSimulation(${nextProject.id})">
+                    <div class="cursor-pointer group" onclick="openReport(${nextProject.id})">
                         <div class="text-sm text-slate-500 mb-1 font-medium">Sıradaki Proje</div>
                         <div class="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-primary/50 hover:bg-slate-50 transition-all duration-300">
                             <div class="flex items-center gap-4">
@@ -977,16 +840,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Toggle Language Action ---
     window.toggleReportLanguage = () => {
-        const project = allProjects.find(p => p.id === currentProjectId); // Use implicit currentID from openReport scope if possible, or store it
-        // Actually openReport doesn't store currentProjectId globally for report view specifically, but it does for Sim. 
-        // Let's use the ID from the URL hash or rely on the fact that openReport was called.
-        // Better: store currentReportId
-
-        // Let's find project again from URL hash to be safe/stateless-ish
-        const hash = window.location.hash;
-        if (!hash.startsWith('#report-')) return;
-        const id = parseInt(hash.replace('#report-', ''));
-        const p = allProjects.find(pr => pr.id === id);
+        const p = allProjects.find(pr => pr.id === currentProjectId);
 
         if (!p) return;
 
@@ -1012,9 +866,7 @@ document.addEventListener('DOMContentLoaded', () => {
         history.pushState({ section, id }, '', hash);
 
         // Show proper view
-        if (section === 'detail' && id) {
-            openSimulation(id, false); // false = don't push state again
-        } else if (section === 'report' && id) {
+        if (section === 'report' && id) {
             openReport(id, false);
         } else if (section === 'blog-report' && id) {
             openBlogReport(id, false);
@@ -1446,7 +1298,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initial Active Link Highlight
     const currentHash = window.location.hash.slice(1) || 'home';
-    if (!currentHash.startsWith('project-') && !currentHash.startsWith('report-')) {
+    if (!currentHash.startsWith('project-') && !currentHash.startsWith('report-') && !currentHash.startsWith('blog-')) {
         updateActiveLink(currentHash);
     }
 

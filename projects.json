@@ -5,7 +5,6 @@
     "description": "Digital Detective: Hunting Fakes in the Feed We built a machine that knows the difference between a person and a script.",
     "image": "assets/images/1-1768326691.jpg",
     "github": "https://github.com/Serdar1048/fake-social-media-account-detection",
-    "demo_url": "https://fake-social-media-account-detection.streamlit.app/",
     "technologies": [
       "Python",
       "Sklearn",
@@ -22,7 +21,6 @@
     "description": "CineMood AI 🎬  A Deep Learning-powered sentiment analysis tool for movie reviews. Built with TensorFlow/Keras using LSTM & GRU architectures and deployed with a fun, interactive Streamlit UI.",
     "image": "assets/images/1769612390448-IMDBProjectPhoto.png",
     "github": "https://github.com/Serdar1048/CineMood-AI",
-    "demo_url": "https://cinemood-ai.streamlit.app/",
     "technologies": [
       "RNN",
       "LSTM",
