@@ -489,19 +489,16 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="bg-slate-900 rounded-xl border border-slate-800 overflow-hidden group flex flex-col animate-fade-in-up ${clickable ? 'cursor-pointer hover:border-slate-600 hover:shadow-xl hover:shadow-black/30 transition-all duration-500' : ''}"
                  style="animation-delay: ${index * 80}ms"
                  ${clickable ? `onclick="openReport(${project.id})"` : ''}>
-                ${project.image ? `
-                <div class="h-48 overflow-hidden bg-slate-800 relative">
-                    <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
-                </div>` : ''}
                 <div class="p-6 flex flex-col flex-1">
-                    ${project.status ? `<div class="text-xs font-semibold uppercase tracking-wider text-primary mb-3">${project.status}</div>` : ''}
-                    <h3 class="text-xl font-bold text-white mb-2 ${clickable ? 'group-hover:text-primary transition-colors' : ''}">${project.title}</h3>
-                    <p class="text-slate-400 ${project.image ? 'line-clamp-2' : ''}">${project.tagline || project.description}</p>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-primary mb-3 min-h-[1rem]">${project.status || ''}</div>
+                    <h3 class="text-xl font-bold text-white mb-2 line-clamp-2 ${clickable ? 'group-hover:text-primary transition-colors' : ''}">${project.title}</h3>
+                    <p class="text-slate-400 line-clamp-2">${project.tagline || project.description}</p>
                     ${techs.length ? `
                     <div class="mt-4 flex flex-wrap gap-2">
-                        ${techs.map(tech => `<span class="px-2 py-1 text-xs font-semibold bg-slate-800 text-slate-300 rounded-lg border border-slate-700">${tech}</span>`).join('')}
+                        ${techs.slice(0, 4).map(tech => `<span class="px-2 py-1 text-xs font-semibold bg-slate-800 text-slate-300 rounded-lg border border-slate-700">${tech}</span>`).join('')}
+                        ${techs.length > 4 ? `<span class="px-2 py-1 text-xs font-semibold text-slate-500 rounded-lg border border-slate-800" title="${techs.slice(4).join(', ')}">+${techs.length - 4}</span>` : ''}
                     </div>` : ''}
-                    <div class="mt-auto pt-5 flex items-center gap-4 text-sm font-medium">
+                    <div class="mt-auto pt-5 flex items-center gap-4 text-sm font-medium min-h-[2.75rem]">
                         ${clickable ? `
                         <span class="flex items-center text-primary">View Project
                             <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
