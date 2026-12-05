@@ -1,5 +1,73 @@
 [
   {
+    "id": 3,
+    "title": "Yankı — Sign Language to Text Translation",
+    "tagline": "Multimodal deep learning system that translates sign language videos into text.",
+    "description": "Yankı translates sign language videos into natural-language sentences without relying on gloss annotations. The model fuses two input streams: visual features from hand and face crops of each frame, and MediaPipe Holistic keypoints for hand and face landmarks. A Transformer decoder generates text with a SentencePiece tokenizer. The first version used a time-distributed 2D Swin-B encoder with a 1D-CNN fusion module. The current version replaces it with a self-supervised DINO encoder adapted via LoRA fine-tuning. The model is trained first on an American Sign Language dataset (How2Sign), then transferred to Turkish Sign Language. The project is also my graduation thesis and a TÜBİTAK 2209-A research proposal.",
+    "technologies": [
+      "PyTorch",
+      "DINO",
+      "LoRA",
+      "Swin Transformer",
+      "MediaPipe Holistic",
+      "Transformer decoder",
+      "SentencePiece"
+    ],
+    "status": "In progress · 2-person team"
+  },
+  {
+    "id": 4,
+    "title": "Allerview — Allergy Skin Test Wheal Segmentation",
+    "tagline": "Medical image segmentation for automated measurement of allergy skin test reactions.",
+    "description": "Allerview segments wheals (raised skin reactions) in allergy skin prick test images to support objective, automated reading of test results. The pipeline uses U-Net family models with a ResNet34 encoder, trained patch-based with a combined Focal + Dice loss to handle small, imbalanced targets. Low-resolution images are enhanced with ESRGAN upscaling, and LaMa inpainting removes artifacts such as pen markings. The latest version uses corrected image-level data splits to prevent leakage between train and test sets. Next phase: improving segmentation performance on darker skin tones.",
+    "technologies": [
+      "PyTorch",
+      "U-Net",
+      "ResNet34",
+      "ESRGAN",
+      "LaMa",
+      "Focal + Dice loss"
+    ],
+    "status": "Ongoing research"
+  },
+  {
+    "id": 5,
+    "title": "seglint — Segmentation Dataset Linter",
+    "tagline": "A CLI tool that flags suspicious masks in segmentation datasets before you train.",
+    "description": "seglint scans image segmentation datasets and finds problematic masks without needing a trained model. It checks each mask on its own for absurd or corrupted labels. It also flags statistical outliers relative to the dataset's own distribution, using thresholds calibrated from the data itself, which the user can adjust. Findings are reported as \"suspicious\" with an explanation rather than as hard errors. The output is a terminal summary plus JSON and HTML reports. A non-zero exit code lets seglint run as a quality gate in CI pipelines. It is tested on synthetic datasets with injected errors and benchmarked on ISIC 2018 Task 1.",
+    "technologies": [
+      "Python",
+      "CLI",
+      "NumPy",
+      "pytest",
+      "GitHub Actions CI"
+    ],
+    "status": "v0.1.0 released · Open source",
+    "github": "https://github.com/Serdar1048/seglint"
+  },
+  {
+    "id": 6,
+    "title": "Mole Detection",
+    "tagline": "Segmentation of skin moles on arm images.",
+    "description": "A deep learning model that detects and segments moles in arm images, as a step toward automated skin lesion screening.",
+    "technologies": [],
+    "status": "Completed · 10/2025 – 11/2025"
+  },
+  {
+    "id": 7,
+    "title": "Person-Following Ground Robot",
+    "tagline": "GPS-independent person-following ground vehicle, built with an electrical engineering team.",
+    "description": "A ground vehicle that follows a person using visual marker tracking instead of GPS. I handle the software side: ROS 2 architecture, robot modeling (URDF/xacro), Gazebo simulation, and ArUco marker detection and tracking.",
+    "technologies": [
+      "ROS 2 Humble",
+      "Gazebo",
+      "URDF/xacro",
+      "OpenCV",
+      "ArUco"
+    ],
+    "status": "In progress"
+  },
+  {
     "id": 1,
     "title": "Fake Social Media Account Detection",
     "description": "Digital Detective: Hunting Fakes in the Feed We built a machine that knows the difference between a person and a script.",
