@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Global Project Data State
     let currentProjectId = null;
-    let currentReportLang = 'tr'; // 'tr' or 'en'
+    let currentReportLang = 'en'; // 'tr' or 'en'
     let currentBlogPageLang = 'tr'; // Blog page (list) language, separate from blog detail language
 
     // --- SPA Logic (Single Page Application) ---
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     onclick="copyCode(this)" 
                     data-code="${escapedCode}"
                     class="absolute top-3 right-3 p-2 rounded-lg bg-slate-700/50 text-white opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-primary backdrop-blur-sm z-10"
-                    title="Kodu Kopyala">
+                    title="Copy code">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 0 002 2z"></path></svg>
                 </button>
                 <pre class="!mt-0 rounded-xl relative"><code class="hljs ${language}">${highlighted}</code></pre>
@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .catch(error => {
             console.error('Error:', error);
-            if (grid) grid.innerHTML = '<p class="col-span-3 text-center text-red-500">Hata: Projeler yüklenemedi.</p>';
+            if (grid) grid.innerHTML = '<p class="col-span-3 text-center text-red-500">Error: Projects could not be loaded.</p>';
         });
 
     // Load Blog Data
@@ -469,40 +469,40 @@ document.addEventListener('DOMContentLoaded', () => {
         if (projects.length === 0) {
             grid.innerHTML = `
                 <div class="col-span-3 text-center py-12">
-                    <div class="inline-block p-4 rounded-full bg-slate-100 mb-4">
+                    <div class="inline-block p-4 rounded-full bg-slate-800 mb-4">
                         <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
-                    <h3 class="text-lg font-medium text-slate-900">Proje bulunamadı.</h3>
+                    <h3 class="text-lg font-medium text-white">No projects found.</h3>
                 </div>`;
             return;
         }
 
         grid.innerHTML = projects.map((project, index) => `
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-100 overflow-hidden group cursor-pointer animate-fade-in-up" 
+            <div class="bg-slate-900 rounded-xl shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-800 overflow-hidden group cursor-pointer animate-fade-in-up" 
                  style="animation-delay: ${index * 100}ms"
                  onclick="openReport(${project.id})">
-                <div class="h-48 overflow-hidden bg-slate-200 relative">
+                <div class="h-48 overflow-hidden bg-slate-800 relative">
                     <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
 
                 </div>
                 <div class="p-6">
-                    <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-primary transition-colors">${project.title}</h3>
-                    <p class="text-slate-600 line-clamp-2">${project.description}</p>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">${project.title}</h3>
+                    <p class="text-slate-400 line-clamp-2">${project.description}</p>
                     <div class="mt-3 flex flex-wrap gap-2">
                         ${project.technologies ? project.technologies.slice(0, 3).map(tech => `
-                            <span class="px-2 py-1 text-xs font-semibold bg-slate-100 text-slate-600 rounded-lg border border-slate-200">
+                            <span class="px-2 py-1 text-xs font-semibold bg-slate-800 text-slate-400 rounded-lg border border-slate-800">
                                 ${tech}
                             </span>
                         `).join('') : ''}
                         ${project.technologies && project.technologies.length > 3 ? `
-                            <span class="px-2 py-1 text-xs font-semibold bg-slate-50 text-slate-400 rounded-lg border border-slate-100">
+                            <span class="px-2 py-1 text-xs font-semibold bg-slate-950 text-slate-400 rounded-lg border border-slate-800">
                                 +${project.technologies.length - 3}
                             </span>
                         ` : ''}
                     </div>
                     <div class="mt-4 flex items-center text-sm font-medium text-primary">
-                        İncele
+                        View Project
                         <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                     </div>
                 </div>
@@ -516,7 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!blogGrid) return;
 
         if (blogs.length === 0) {
-            blogGrid.innerHTML = '<p class="col-span-3 text-center text-slate-500">Henüz blog yazısı eklenmemiş.</p>';
+            blogGrid.innerHTML = '<p class="col-span-3 text-center text-slate-400">No blog posts yet.</p>';
             return;
         }
 
@@ -529,16 +529,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const description = currentBlogPageLang === 'en' ? (blog.description_en || blog.description) : blog.description;
 
             return `
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-100 overflow-hidden group cursor-pointer animate-fade-in-up" 
+            <div class="bg-slate-900 rounded-xl shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-800 overflow-hidden group cursor-pointer animate-fade-in-up" 
                  style="animation-delay: ${index * 100}ms"
                  onclick="openBlogReport(${blog.id})">
-                <div class="h-48 overflow-hidden bg-slate-200 relative">
+                <div class="h-48 overflow-hidden bg-slate-800 relative">
                     <img src="${blog.image}" alt="${title}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="p-6">
                     <div class="text-xs font-bold text-primary uppercase tracking-wider mb-2">${blog.date}</div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-primary transition-colors">${title}</h3>
-                    <p class="text-slate-600 line-clamp-2">${description}</p>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">${title}</h3>
+                    <p class="text-slate-400 line-clamp-2">${description}</p>
                     <div class="mt-4 flex items-center text-sm font-medium text-primary">
                         ${readMore}
                         <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
@@ -610,13 +610,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
                         nextBlogContainer.innerHTML = `
                             <div class="cursor-pointer group" onclick="openBlogReport(${nextBlog.id})">
-                                <div class="text-sm text-slate-500 mb-1 font-medium">Sıradaki Yazı</div>
-                                <div class="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-primary/50 hover:bg-slate-50 transition-all duration-300">
+                                <div class="text-sm text-slate-400 mb-1 font-medium">Next Post</div>
+                                <div class="flex items-center justify-between p-4 rounded-xl border border-slate-800 hover:border-primary/50 hover:bg-slate-800 transition-all duration-300">
                                     <div class="flex items-center gap-4">
-                                        <img src="${nextBlog.image}" class="w-16 h-16 object-cover rounded-lg bg-slate-200" alt="${nextBlog.title}">
+                                        <img src="${nextBlog.image}" class="w-16 h-16 object-cover rounded-lg bg-slate-800" alt="${nextBlog.title}">
                                         <div>
-                                            <h4 class="text-lg font-bold text-slate-800 group-hover:text-primary transition-colors">${nextBlog.title}</h4>
-                                            <p class="text-sm text-slate-500 line-clamp-1">${nextBlog.excerpt || nextBlog.title}</p>
+                                            <h4 class="text-lg font-bold text-slate-100 group-hover:text-primary transition-colors">${nextBlog.title}</h4>
+                                            <p class="text-sm text-slate-400 line-clamp-1">${nextBlog.excerpt || nextBlog.title}</p>
                                         </div>
                                     </div>
                                     <svg class="w-6 h-6 text-slate-400 group-hover:text-primary group-hover:translate-x-2 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -689,20 +689,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (lang === 'tr') {
             if (btnTr) {
-                btnTr.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+                btnTr.classList.remove('bg-slate-900', 'text-slate-200', 'border-slate-700');
                 btnTr.classList.add('bg-primary', 'text-white', 'border-primary');
             }
             if (btnEn) {
                 btnEn.classList.remove('bg-primary', 'text-white', 'border-primary');
-                btnEn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+                btnEn.classList.add('bg-slate-900', 'text-slate-200', 'border-slate-700');
             }
         } else {
             if (btnTr) {
                 btnTr.classList.remove('bg-primary', 'text-white', 'border-primary');
-                btnTr.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+                btnTr.classList.add('bg-slate-900', 'text-slate-200', 'border-slate-700');
             }
             if (btnEn) {
-                btnEn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+                btnEn.classList.remove('bg-slate-900', 'text-slate-200', 'border-slate-700');
                 btnEn.classList.add('bg-primary', 'text-white', 'border-primary');
             }
         }
@@ -749,14 +749,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!project) return;
 
         currentProjectId = id;
-        // Reset Language to TR by default
-        currentReportLang = 'tr';
+        // Default to English when an English report exists, otherwise Turkish
+        const hasEnglish = !!(project.details_en && project.details_en.trim() !== "");
+        currentReportLang = hasEnglish ? 'en' : 'tr';
 
-        // Setup Toggle Button
+        // Setup Toggle Button (only useful when both languages exist)
         const btnLangToggle = document.getElementById('btn-lang-toggle');
-        if (project.details_en && project.details_en.trim() !== "") {
+        if (hasEnglish) {
             btnLangToggle.classList.remove('hidden');
-            btnLangToggle.innerHTML = '<span class="text-xs">🇺🇸</span> English';
+            btnLangToggle.innerHTML = '<span class="text-xs">🇹🇷</span> Türkçe';
         } else {
             btnLangToggle.classList.add('hidden');
         }
@@ -798,13 +799,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 nextProjectContainer.innerHTML = `
                     <div class="cursor-pointer group" onclick="openReport(${nextProject.id})">
-                        <div class="text-sm text-slate-500 mb-1 font-medium">Sıradaki Proje</div>
-                        <div class="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-primary/50 hover:bg-slate-50 transition-all duration-300">
+                        <div class="text-sm text-slate-400 mb-1 font-medium">Next Project</div>
+                        <div class="flex items-center justify-between p-4 rounded-xl border border-slate-800 hover:border-primary/50 hover:bg-slate-800 transition-all duration-300">
                             <div class="flex items-center gap-4">
-                                <img src="${nextProject.image}" class="w-16 h-16 object-cover rounded-lg bg-slate-200" alt="${nextProject.title}">
+                                <img src="${nextProject.image}" class="w-16 h-16 object-cover rounded-lg bg-slate-800" alt="${nextProject.title}">
                                 <div>
-                                    <h4 class="text-lg font-bold text-slate-800 group-hover:text-primary transition-colors">${nextProject.title}</h4>
-                                    <p class="text-sm text-slate-500 line-clamp-1">${nextProject.description}</p>
+                                    <h4 class="text-lg font-bold text-slate-100 group-hover:text-primary transition-colors">${nextProject.title}</h4>
+                                    <p class="text-sm text-slate-400 line-clamp-1">${nextProject.description}</p>
                                 </div>
                             </div>
                             <svg class="w-6 h-6 text-slate-400 group-hover:text-primary group-hover:translate-x-2 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -933,7 +934,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const headers = sourceContent.querySelectorAll('h1, h2, h3');
 
         if (headers.length === 0) {
-            desktopContainer.innerHTML = '<p class="text-xs text-slate-400">Bu bölümde başlık bulunamadı.</p>';
+            desktopContainer.innerHTML = '<p class="text-xs text-slate-400">No headings in this section.</p>';
             return;
         }
 
@@ -949,11 +950,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const level = parseInt(header.tagName.substring(1));
 
             if (isMobile) {
-                link.className = 'block text-sm text-slate-600 hover:text-primary transition-colors py-2 border-b border-slate-100 last:border-0 pl-2 truncate';
+                link.className = 'block text-sm text-slate-400 hover:text-primary transition-colors py-2 border-b border-slate-800 last:border-0 pl-2 truncate';
                 if (level === 3) link.classList.add('ml-4', 'text-xs');
             } else {
-                link.className = 'block text-sm text-slate-600 hover:text-primary transition-colors py-1 border-l-2 border-transparent hover:border-primary pl-3 truncate';
-                if (level === 2) link.classList.add('ml-0', 'font-medium', 'text-slate-800');
+                link.className = 'block text-sm text-slate-400 hover:text-primary transition-colors py-1 border-l-2 border-transparent hover:border-primary pl-3 truncate';
+                if (level === 2) link.classList.add('ml-0', 'font-medium', 'text-slate-100');
                 if (level === 3) link.classList.add('ml-4');
             }
 
@@ -1025,10 +1026,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         tocLinks.forEach(link => {
-            link.classList.remove('text-primary', 'border-primary', 'font-bold', 'bg-slate-50');
+            link.classList.remove('text-primary', 'border-primary', 'font-bold', 'bg-slate-800/60');
             link.classList.add('border-transparent');
             if (link.getAttribute('href') === '#' + currentId) {
-                link.classList.add('text-primary', 'border-primary', 'font-bold', 'bg-slate-50');
+                link.classList.add('text-primary', 'border-primary', 'font-bold', 'bg-slate-800/60');
                 link.classList.remove('border-transparent');
             }
         });
@@ -1077,18 +1078,18 @@ document.addEventListener('DOMContentLoaded', () => {
             // Show error if value exists and regex fails OR domain is invalid
             if (val.length > 0 && (!emailRegex.test(val) || !isValidDomain(val))) {
                 if (!emailRegex.test(val)) {
-                    emailError.textContent = 'Lütfen geçerli bir email adresi giriniz.';
+                    emailError.textContent = 'Please enter a valid email address.';
                 } else {
-                    emailError.textContent = 'Lütfen geçerli bir e-posta sağlayıcısı kullanınız (gmail, hotmail, edu, gov vb).';
+                    emailError.textContent = 'Please use a valid email provider (gmail, hotmail, edu, gov, etc.).';
                 }
                 emailError.classList.remove('hidden');
                 this.classList.add('border-red-500', 'focus:ring-red-200');
-                this.classList.remove('border-slate-200', 'focus:border-primary', 'focus:ring-primary/20');
+                this.classList.remove('border-slate-800', 'focus:border-primary', 'focus:ring-primary/20');
             } else {
                 // Hide error if empty or valid (HTML5 'required' handles empty on submit)
                 emailError.classList.add('hidden');
                 this.classList.remove('border-red-500', 'focus:ring-red-200');
-                this.classList.add('border-slate-200', 'focus:border-primary', 'focus:ring-primary/20');
+                this.classList.add('border-slate-800', 'focus:border-primary', 'focus:ring-primary/20');
             }
         });
 
@@ -1115,7 +1116,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Loading State
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span>Gönderiliyor...</span> ⏳';
+            submitBtn.innerHTML = '<span>Sending...</span> ⏳';
 
             // Rate Limiting (15 Minutes)
             const lastSubmission = localStorage.getItem('last_submission_time');
@@ -1124,8 +1125,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const minutesLeft = 15 - Math.floor(timeDiff / (1000 * 60));
 
                 if (minutesLeft > 0) {
-                    statusDiv.innerHTML = `Hata: Çok sık mesaj gönderdiniz. Lütfen ${minutesLeft} dakika bekleyiniz.`;
-                    statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-orange-50 text-orange-600 animate-shake";
+                    statusDiv.innerHTML = `Error: You are sending messages too often. Please wait ${minutesLeft} minutes.`;
+                    statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-orange-500/10 text-orange-400 animate-shake";
                     statusDiv.classList.remove('hidden');
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = originalBtnText;
@@ -1141,8 +1142,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Check Empty Fields
             if (!nameVal || !messageVal || !emailVal) {
-                statusDiv.innerHTML = "Hata: Lütfen tüm alanları doldurunuz.";
-                statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-red-50 text-red-600 animate-shake";
+                statusDiv.innerHTML = "Error: Please fill in all fields.";
+                statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-red-500/10 text-red-400 animate-shake";
                 statusDiv.classList.remove('hidden');
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnText;
@@ -1152,11 +1153,11 @@ document.addEventListener('DOMContentLoaded', () => {
             // Check Email Regex
             if (!emailRegex.test(emailVal) || !isValidDomain(emailVal)) {
                 if (!emailRegex.test(emailVal)) {
-                    statusDiv.innerHTML = "Hata: Lütfen geçerli bir email adresi giriniz.";
+                    statusDiv.innerHTML = "Error: Please enter a valid email address.";
                 } else {
-                    statusDiv.innerHTML = "Hata: Lütfen geçerli bir e-posta sağlayıcısı kullanınız.";
+                    statusDiv.innerHTML = "Error: Please use a valid email provider.";
                 }
-                statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-red-50 text-red-600 animate-shake";
+                statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-red-500/10 text-red-400 animate-shake";
                 statusDiv.classList.remove('hidden');
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnText;
@@ -1174,8 +1175,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (response.ok) {
                     // Success
-                    statusDiv.innerHTML = "Mesajınız başarıyla gönderildi! 🎉";
-                    statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-green-50 text-green-600 animate-fade-in-up";
+                    statusDiv.innerHTML = "Your message has been sent! 🎉";
+                    statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-green-500/10 text-green-400 animate-fade-in-up";
                     statusDiv.classList.remove('hidden');
                     form.reset(); // Clear inputs
 
@@ -1190,17 +1191,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     // Error
                     const errorData = await response.json();
-                    let errorMessage = "Bir hata oluştu. Lütfen tekrar deneyin.";
+                    let errorMessage = "Something went wrong. Please try again.";
                     if (errorData.errors && errorData.errors.length > 0) {
                         errorMessage = errorData.errors.map(err => err.message).join(", ");
                     }
-                    statusDiv.innerHTML = "Hata: " + errorMessage;
-                    statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-red-50 text-red-600 animate-shake";
+                    statusDiv.innerHTML = "Error: " + errorMessage;
+                    statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-red-500/10 text-red-400 animate-shake";
                     statusDiv.classList.remove('hidden');
                 }
             } catch (error) {
-                statusDiv.innerHTML = "Bağlantı hatası oluştu.";
-                statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-red-50 text-red-600 animate-shake";
+                statusDiv.innerHTML = "Connection error.";
+                statusDiv.className = "text-center p-3 rounded-lg text-sm font-medium bg-red-500/10 text-red-400 animate-shake";
                 statusDiv.classList.remove('hidden');
             } finally {
                 // Restore Button
@@ -1321,10 +1322,10 @@ const modal = {
         let iconHtml = '';
         let iconBg = '';
         if (type === 'success') {
-            iconHtml = '<svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+            iconHtml = '<svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
             iconBg = 'bg-green-100';
         } else if (type === 'error') {
-            iconHtml = '<svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>';
+            iconHtml = '<svg class="w-8 h-8 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>';
             iconBg = 'bg-red-100';
         } else {
             iconHtml = '<svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
@@ -1339,13 +1340,13 @@ const modal = {
         if (cancelText) {
             const btnCancel = document.createElement('button');
             btnCancel.innerText = cancelText;
-            btnCancel.className = "flex-1 px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 transition font-medium text-slate-600";
+            btnCancel.className = "flex-1 px-4 py-2 border border-slate-700 rounded-lg hover:bg-slate-800 transition font-medium text-slate-400";
             btnCancel.onclick = () => this.hide();
             this.footer.appendChild(btnCancel);
         }
 
         const btnConfirm = document.createElement('button');
-        btnConfirm.innerText = confirmText || 'Tamam';
+        btnConfirm.innerText = confirmText || 'OK';
         btnConfirm.className = `flex-1 px-4 py-2 text-white rounded-lg transition font-bold ${type === 'error' ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700'}`;
         btnConfirm.onclick = () => {
             if (onConfirm) onConfirm();
@@ -1380,8 +1381,8 @@ window.showConfirm = (title, message, onConfirm) => {
         title,
         message,
         type: 'info',
-        confirmText: 'Evet, Eminim',
-        cancelText: 'İptal',
+        confirmText: 'Yes, I\'m sure',
+        cancelText: 'Cancel',
         onConfirm
     });
 };
@@ -1389,7 +1390,7 @@ window.showConfirm = (title, message, onConfirm) => {
 window.showToast = (message, type = 'success') => {
     const container = document.getElementById('toast-container');
     const toast = document.createElement('div');
-    toast.className = `p-4 rounded-xl shadow-lg border border-slate-200 bg-white flex items-center gap-3 transform translate-y-4 opacity-0 transition-all duration-300 max-w-xs`;
+    toast.className = `p-4 rounded-xl shadow-lg border border-slate-800 bg-slate-900 flex items-center gap-3 transform translate-y-4 opacity-0 transition-all duration-300 max-w-xs`;
 
     const colors = {
         success: 'text-green-500',
@@ -1404,10 +1405,10 @@ window.showToast = (message, type = 'success') => {
     };
 
     toast.innerHTML = `
-        <div class="${colors[type]} p-2 rounded-lg bg-slate-50">
+        <div class="${colors[type]} p-2 rounded-lg bg-slate-950">
             ${icons[type]}
         </div>
-        <div class="text-sm font-semibold text-slate-700">${message}</div>
+        <div class="text-sm font-semibold text-slate-200">${message}</div>
     `;
 
     container.appendChild(toast);

@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark" style="color-scheme: dark;">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DS Portfolio | Serdar Dedebaş - Veri Bilimi Portfolyosu</title>
+    <meta name="theme-color" content="#020617">
+    <title>Serdar Dedebaş | Software Engineering &amp; Data Science</title>
     <meta name="description"
-        content="DS Portfolio - Serdar Dedebaş Veri Bilimi, Makine Öğrenmesi ve Yapay Zeka projeleri portfolyosu. Python, SQL ve Derin Öğrenme çözümleri.">
+        content="Serdar Dedebaş - Software Engineering student. Portfolio of Data Science, Machine Learning and Deep Learning projects, experience and blog.">
     <meta name="keywords"
-        content="DS Portfolio, Veri Bilimi Portfolyosu, Serdar Dedebaş, Data Science, Makine Öğrenmesi, Yapay Zeka, Python, AI, Machine Learning">
+        content="Serdar Dedebaş, Portfolio, Data Science, Machine Learning, Deep Learning, Artificial Intelligence, Python, AI">
     <meta name="author" content="Serdar Dedebaş">
 
     <!-- JSON-LD Structured Data -->
@@ -16,7 +17,7 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "DS Portfolio",
+      "name": "Serdar Dedebaş",
       "alternateName": "Serdar Dedebaş Portfolio",
       "url": "https://serdar1048.github.io/",
       "author": {
@@ -30,26 +31,26 @@
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://serdar1048.github.io/">
-    <meta property="og:title" content="DS Portfolio | Serdar Dedebaş - Veri Bilimi Uzmanı">
+    <meta property="og:title" content="Serdar Dedebaş | Software Engineering & Data Science">
     <meta property="og:description"
-        content="DS Portfolio: Veri odaklı çözümler ve yapay zeka projeleri. Portfolyomu inceleyin.">
+        content="Software Engineering student focused on Data Science and AI. Projects, experience and blog.">
     <meta property="og:image" content="https://serdar1048.github.io/assets/images/profile.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://serdar1048.github.io/">
-    <meta property="twitter:title" content="DS Portfolio | Serdar Dedebaş">
-    <meta property="twitter:description" content="DS Portfolio: Veri odaklı çözümler ve yapay zeka projeleri.">
+    <meta property="twitter:title" content="Serdar Dedebaş | Portfolio">
+    <meta property="twitter:description" content="Software Engineering student focused on Data Science and AI.">
     <meta property="twitter:image" content="https://serdar1048.github.io/assets/images/profile.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <!-- GitHub Markdown CSS for perfect report rendering -->
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown-light.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown-dark.min.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=6">
     <!-- Highlight.js for code syntax highlighting -->
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
@@ -73,7 +74,7 @@
 </head>
 
 <body
-    class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen">
+    class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen">
 
     <!-- Navigation -->
     <nav id="main-nav" class="sticky-header">
@@ -81,26 +82,25 @@
             <div class="flex justify-between items-center h-16">
                 <!-- Logo -->
                 <a href="#" onclick="navigateTo('home'); return false;"
-                    class="text-xl font-bold tracking-tight text-slate-900 z-50">DS<span
-                        class="text-primary">.Portfolio</span></a>
+                    class="text-xl font-bold tracking-tight text-white z-50">Serdar<span
+                        class="text-primary"> Dedebaş</span></a>
 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center space-x-6">
                     <button onclick="navigateTo('home')"
-                        class="nav-link text-slate-600 hover:text-primary transition-colors font-medium">Ana
-                        Sayfa</button>
+                        class="nav-link text-slate-400 hover:text-primary transition-colors font-medium">Home</button>
                     <button onclick="navigateTo('portfolio')"
-                        class="nav-link text-slate-600 hover:text-primary transition-colors font-medium">Projeler</button>
+                        class="nav-link text-slate-400 hover:text-primary transition-colors font-medium">Projects</button>
                     <button onclick="navigateTo('blog')"
-                        class="nav-link text-slate-600 hover:text-primary transition-colors font-medium">Blog</button>
+                        class="nav-link text-slate-400 hover:text-primary transition-colors font-medium">Blog</button>
                     <button onclick="navigateTo('contact')"
-                        class="nav-link text-slate-600 hover:text-primary transition-colors font-medium">İletişim</button>
+                        class="nav-link text-slate-400 hover:text-primary transition-colors font-medium">Contact</button>
 
-                    <div class="h-5 w-px bg-slate-200 mx-2"></div>
+                    <div class="h-5 w-px bg-slate-800 mx-2"></div>
 
                     <!-- Socials -->
                     <a href="https://github.com/Serdar1048" target="_blank"
-                        class="text-slate-600 hover:text-slate-900 transition-colors p-2 hover:bg-slate-100 rounded-full"
+                        class="text-slate-400 hover:text-white transition-colors p-2 hover:bg-slate-800 rounded-full"
                         title="GitHub">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path fill-rule="evenodd"
@@ -109,7 +109,7 @@
                         </svg>
                     </a>
                     <a href="https://www.linkedin.com/in/serdar-dedeba%C5%9F/" target="_blank"
-                        class="text-slate-600 hover:text-blue-700 transition-colors p-2 hover:bg-blue-50 rounded-full"
+                        class="text-slate-400 hover:text-blue-700 transition-colors p-2 hover:bg-slate-800 rounded-full"
                         title="LinkedIn">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path
@@ -118,15 +118,15 @@
                     </a>
 
                     <button onclick="navigateTo('about')"
-                        class="px-5 py-2 text-sm font-medium text-white bg-slate-900 rounded-full hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/20 ml-2">
-                        Hakkımda
+                        class="px-5 py-2 text-sm font-medium text-white bg-slate-800 rounded-full hover:bg-slate-700 transition-colors shadow-lg shadow-black/30 ml-2">
+                        Experience
                     </button>
                 </div>
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center z-50">
                     <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
-                        class="text-slate-900 focus:outline-none p-2">
+                        class="text-white focus:outline-none p-2">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <!-- Hamburger Icon -->
                             <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -142,29 +142,28 @@
 
         <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu"
-            class="mobile-menu md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 absolute w-full top-16 left-0">
+            class="mobile-menu md:hidden bg-slate-950/95 backdrop-blur-xl border-b border-slate-800 absolute w-full top-16 left-0">
             <div class="px-4 py-6 space-y-4 flex flex-col items-center">
                 <button onclick="navigateTo('home')"
-                    class="text-xl font-medium text-slate-800 hover:text-primary w-full text-center py-2">Ana
-                    Sayfa</button>
+                    class="text-xl font-medium text-slate-100 hover:text-primary w-full text-center py-2">Home</button>
                 <button onclick="navigateTo('portfolio')"
-                    class="text-xl font-medium text-slate-800 hover:text-primary w-full text-center py-2">Projeler</button>
+                    class="text-xl font-medium text-slate-100 hover:text-primary w-full text-center py-2">Projects</button>
                 <button onclick="navigateTo('blog')"
-                    class="text-xl font-medium text-slate-800 hover:text-primary w-full text-center py-2">Blog</button>
+                    class="text-xl font-medium text-slate-100 hover:text-primary w-full text-center py-2">Blog</button>
                 <button onclick="navigateTo('about')"
-                    class="text-xl font-medium text-slate-800 hover:text-primary w-full text-center py-2">Hakkımda</button>
+                    class="text-xl font-medium text-slate-100 hover:text-primary w-full text-center py-2">Experience</button>
                 <button onclick="navigateTo('contact')"
-                    class="text-xl font-medium text-slate-800 hover:text-primary w-full text-center py-2">İletişim</button>
-                <div class="w-20 h-px bg-slate-200 my-2"></div>
+                    class="text-xl font-medium text-slate-100 hover:text-primary w-full text-center py-2">Contact</button>
+                <div class="w-20 h-px bg-slate-800 my-2"></div>
                 <div class="flex gap-6 pt-2">
-                    <a href="https://github.com/Serdar1048" target="_blank" class="text-slate-600 hover:text-slate-900">
+                    <a href="https://github.com/Serdar1048" target="_blank" class="text-slate-400 hover:text-white">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                             <path
                                 d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                         </svg>
                     </a>
                     <a href="https://www.linkedin.com/in/serdar-dedeba%C5%9F/" target="_blank"
-                        class="text-slate-600 hover:text-blue-700">
+                        class="text-slate-400 hover:text-blue-700">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                             <path
                                 d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -178,170 +177,129 @@
     <!-- Main Content Wrapper -->
     <main class="flex-grow">
 
-        <!-- Modern Hero Section -->
-        <section id="home" class="relative h-screen overflow-hidden flex flex-col justify-center">
-            <!-- Background Elements - Reduced Opacity for Minimalism -->
-            <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 opacity-30">
-                <div
-                    class="absolute -top-[30%] -right-[10%] w-[70%] h-[70%] rounded-full bg-gradient-to-tr from-slate-200 to-blue-50 blur-3xl animate-blob">
-                </div>
-                <div
-                    class="absolute top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-gradient-to-tr from-slate-100 to-indigo-50 blur-3xl animate-blob animation-delay-2000">
-                </div>
-            </div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
-                <div class="max-w-4xl mx-auto text-center space-y-8">
-
-                    <!-- Intro Tag -->
-                    <div class="inline-block animate-fade-in-up">
-                        <span
-                            class="px-4 py-1.5 rounded-full border border-slate-200 bg-white/50 backdrop-blur-sm text-slate-500 text-sm font-medium tracking-wide">
-                            Yazılım Mühendisliği Öğrencisi
-                        </span>
+        <!-- Home: Intro -->
+        <section id="home" class="min-h-screen flex items-center pt-24 pb-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid md:grid-cols-[auto_1fr] gap-10 md:gap-14 items-center">
+                    <div class="animate-fade-in-up mx-auto md:mx-0">
+                        <img src="assets/images/profile.jpg" alt="Serdar Dedebaş"
+                            class="w-40 h-40 md:w-56 md:h-56 rounded-full object-cover border border-slate-700 shadow-2xl shadow-black/40">
                     </div>
-
-                    <!-- Minimal Headline -->
-                    <h1 class="text-6xl md:text-8xl font-black text-slate-900 tracking-tighter leading-tight animate-fade-in-up"
-                        style="animation-delay: 100ms;">
-                        Veri. <span
-                            class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Zeka.</span>
-                        Çözüm.
-                    </h1>
-
-                    <!-- Simplified Description -->
-                    <p class="text-xl md:text-2xl text-slate-500 font-light max-w-2xl mx-auto leading-relaxed animate-fade-in-up"
-                        style="animation-delay: 200ms;">
-                        Karmaşık verileri modern algoritmalarla işleyerek, <br class="hidden md:block" />
-                        anlamlı ve ölçeklenebilir projelere dönüştürüyorum.
-                    </p>
-
-                    <!-- Minimal Actions -->
-                    <div class="flex flex-col sm:flex-row justify-center gap-5 pt-4 animate-fade-in-up"
-                        style="animation-delay: 300ms;">
-                        <button onclick="navigateTo('portfolio')"
-                            class="group px-8 py-4 bg-slate-900 text-white rounded-full font-medium transition-all duration-300 hover:bg-black hover:ring-4 hover:ring-slate-200 flex items-center justify-center gap-3">
-                            Projelerimi Gör
-                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
-                                stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                            </svg>
-                        </button>
-                        <button onclick="navigateTo('about')"
-                            class="group px-8 py-4 bg-transparent text-slate-600 border border-slate-200 rounded-full font-medium hover:text-slate-900 hover:border-slate-400 transition-all duration-300 flex items-center justify-center">
-                            Hakkımda
-                        </button>
+                    <div class="text-center md:text-left">
+                        <p class="text-sm font-medium tracking-widest uppercase text-primary mb-3 animate-fade-in-up"
+                            style="animation-delay: 100ms;">Software Engineering Student · Data Science</p>
+                        <h1 class="text-4xl sm:text-5xl md:text-7xl font-black text-white tracking-tight leading-tight mb-6 animate-fade-in-up"
+                            style="animation-delay: 150ms;">Serdar Dedebaş</h1>
+                        <div class="space-y-4 text-lg text-slate-400 leading-relaxed max-w-2xl animate-fade-in-up"
+                            style="animation-delay: 200ms;">
+                            <p>
+                                I'm a third-year Software Engineering student at Muğla Sıtkı Koçman University.
+                                I contribute to the open-source world through active roles at
+                                <strong class="text-slate-200">CommonCodeBase</strong> and the <strong class="text-slate-200">Data Science Community</strong>.
+                            </p>
+                            <p>
+                                My passion for technology led me to dive deep into Data Science, Artificial Intelligence and Deep
+                                Learning. I enjoy solving complex problems with modern algorithms and turning data into
+                                meaningful stories.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap justify-center md:justify-start items-center gap-3 mt-8 animate-fade-in-up"
+                            style="animation-delay: 300ms;">
+                            <button onclick="navigateTo('portfolio')"
+                                class="px-6 py-3 bg-primary text-white rounded-full font-medium hover:bg-blue-600 transition-colors">My Projects</button>
+                            <button onclick="navigateTo('about')"
+                                class="px-6 py-3 border border-slate-700 text-slate-200 rounded-full font-medium hover:border-slate-500 hover:text-white transition-colors">Experience</button>
+                            <a href="https://github.com/Serdar1048" target="_blank" title="GitHub"
+                                class="p-3 text-slate-400 hover:text-white transition-colors">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/serdar-dedeba%C5%9F/" target="_blank" title="LinkedIn"
+                                class="p-3 text-slate-400 hover:text-white transition-colors">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+                            </a>
+                            <a href="mailto:serdardedebas1@gmail.com" title="Email"
+                                class="p-3 text-slate-400 hover:text-white transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- About Section (Standalone View) -->
-        <section id="about" class="hidden min-h-screen pt-32 pb-20 bg-white">
+        <section id="about" class="hidden min-h-screen pt-32 pb-20">
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Header -->
                 <div class="text-center mb-16">
-                    <h2 class="text-4xl font-bold text-slate-900 mb-4">Hakkımda & Yetenekler</h2>
-                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">
-                        Veri bilimi yolculuğum, akademik geçmişim ve teknik yetenek ağım.
+                    <h2 class="text-4xl font-bold text-white mb-4">Experience & Skills</h2>
+                    <p class="text-lg text-slate-400 max-w-2xl mx-auto">
+                        My education, experience and technical skills.
                     </p>
-                </div>
-
-                <!-- Profile & Bio Section -->
-                <div class="grid md:grid-cols-[1fr_2fr] gap-12 items-center mb-20">
-                    <div class="relative max-w-sm mx-auto md:max-w-none">
-                        <div
-                            class="aspect-square rounded-2xl overflow-hidden bg-white shadow-xl rotate-3 hover:rotate-0 transition-transform duration-500 border-4 border-white">
-                            <img src="assets/images/profile.jpg" alt="Serdar Dedebaş"
-                                class="w-full h-full object-cover">
-                        </div>
-                        <div class="absolute -z-10 top-4 -right-4 w-full h-full bg-slate-100 rounded-2xl rotate-6">
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="text-2xl font-bold text-slate-800 mb-6">Merhaba, Ben Serdar! 👋</h3>
-                        <div class="prose prose-slate text-slate-600 space-y-4">
-                            <p>
-                                Muğla Sıtkı Koçman Üniversitesi 3. sınıf Yazılım Mühendisliği öğrencisiyim.
-                                <strong>CommonCodeBase</strong> ve <strong>Veri Bilimi Topluluğu</strong>'nda aktif rol
-                                alarak açık kaynak dünyasına katkı sağlıyorum.
-                            </p>
-                            <p>
-                                Teknolojiye olan tutkum beni Veri Bilimi, Yapay Zeka ve Derin Öğrenme alanlarında
-                                derinleşmeye itti.
-                                Karmaşık problemleri modern algoritmalarla çözmekten ve veriden anlamlı hikayeler
-                                çıkarmaktan keyif alıyorum.
-                            </p>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="grid lg:grid-cols-2 gap-16 items-start">
                     <!-- Left Column: Timeline -->
                     <div>
-                        <h3 class="text-2xl font-bold text-slate-800 mb-8 flex items-center gap-2">
-                            <span class="text-2xl">⏱️</span> Zaman Çizelgesi
+                        <h3 class="text-2xl font-bold text-slate-100 mb-8 flex items-center gap-2">
+                            <span class="text-2xl">⏱️</span> Timeline
                         </h3>
 
-                        <div class="relative border-l-2 border-slate-200 ml-3 space-y-12">
+                        <div class="relative border-l-2 border-slate-800 ml-3 space-y-12">
                             <!-- Item 1 (2022) -->
                             <div class="relative pl-8">
                                 <span
-                                    class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-white border-4 border-primary"></span>
+                                    class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-slate-900 border-4 border-primary"></span>
                                 <span
                                     class="text-sm text-primary font-bold tracking-widest uppercase mb-1 block">2022</span>
-                                <h4 class="text-xl font-bold text-slate-900">Üniversite Eğitimi</h4>
-                                <p class="text-slate-500 text-sm mt-1">Muğla Sıtkı Koçman Üniversitesi</p>
-                                <p class="text-slate-600 mt-2">
-                                    Yazılım Mühendisliği bölümünde eğitim hayatıma başladım. Algoritmalar, veri yapıları
-                                    ve temel mühendislik prensiplerini öğrendim.
+                                <h4 class="text-xl font-bold text-white">University Education</h4>
+                                <p class="text-slate-400 text-sm mt-1">Muğla Sıtkı Koçman University</p>
+                                <p class="text-slate-400 mt-2">
+                                    Started my studies in Software Engineering. Learned algorithms, data structures
+                                    and core engineering principles.
                                 </p>
                             </div>
 
                             <!-- Item 2 (2024) -->
                             <div class="relative pl-8">
                                 <span
-                                    class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-white border-4 border-blue-400"></span>
+                                    class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-slate-900 border-4 border-blue-400"></span>
                                 <span
                                     class="text-sm text-blue-500 font-bold tracking-widest uppercase mb-1 block">2024</span>
-                                <h4 class="text-xl font-bold text-slate-900">CommonCodeBase</h4>
-                                <p class="text-slate-500 text-sm mt-1">Açık Kaynak Geliştirici</p>
-                                <p class="text-slate-600 mt-2">
-                                    CommonCodeBase organizasyonunda aktif olarak proje geliştirmeye başladım. Takım
-                                    çalışması ve açık kaynak kültürü üzerine deneyim kazandım.
+                                <h4 class="text-xl font-bold text-white">CommonCodeBase</h4>
+                                <p class="text-slate-400 text-sm mt-1">Open Source Developer</p>
+                                <p class="text-slate-400 mt-2">
+                                    Started actively developing projects in the CommonCodeBase organization. Gained experience in
+                                    teamwork and open-source culture.
                                 </p>
                             </div>
 
                             <!-- Item 3 (2025 - Staj) -->
                             <div class="relative pl-8">
                                 <span
-                                    class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-white border-4 border-slate-400"></span>
+                                    class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-slate-900 border-4 border-slate-400"></span>
                                 <span
-                                    class="text-sm text-slate-500 font-bold tracking-widest uppercase mb-1 block">2025</span>
-                                <h4 class="text-xl font-bold text-slate-900">Staj & Veri Bilimi</h4>
-                                <p class="text-slate-500 text-sm mt-1">Mobil Uygulama Stajı & Kariyer Odaklanması</p>
-                                <p class="text-slate-600 mt-2">
-                                    Mobil uygulama geliştirme üzerine stajımı tamamladım. Aynı yıl, kariyer rotamı
-                                    Makine Öğrenmesi, Deep Learning ve Veri Bilimi alanlarına çevirerek bu portfolyo
-                                    sitesini hazırladım.
+                                    class="text-sm text-slate-400 font-bold tracking-widest uppercase mb-1 block">2025</span>
+                                <h4 class="text-xl font-bold text-white">Internship & Data Science</h4>
+                                <p class="text-slate-400 text-sm mt-1">Mobile App Internship & Career Focus</p>
+                                <p class="text-slate-400 mt-2">
+                                    Completed my internship in mobile app development. The same year, I shifted my career path
+                                    towards Machine Learning, Deep Learning and Data Science, and built this portfolio site.
                                 </p>
                             </div>
 
                             <!-- Item 4 (2025 - Topluluk) -->
                             <div class="relative pl-8">
                                 <span
-                                    class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-white border-4 border-indigo-500 animate-pulse"></span>
+                                    class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-slate-900 border-4 border-indigo-500 animate-pulse"></span>
                                 <span
                                     class="text-sm text-indigo-600 font-bold tracking-widest uppercase mb-1 block">2025</span>
-                                <h4 class="text-xl font-bold text-slate-900">Yönetim Kurulu Üyeliği</h4>
-                                <p class="text-slate-500 text-sm mt-1">Veri Bilimi Topluluğu</p>
-                                <p class="text-slate-600 mt-2">
-                                    Veri Bilimi Topluluğu yönetim kurulunda görev alarak, topluluk etkinliklerini
-                                    organize
-                                    ediyor, sektörel buluşmalar düzenliyor ve veri bilimi farkındalığını artırmak için
-                                    çalışmalar yürütüyorum.
+                                <h4 class="text-xl font-bold text-white">Board Member</h4>
+                                <p class="text-slate-400 text-sm mt-1">Data Science Community</p>
+                                <p class="text-slate-400 mt-2">
+                                    As a board member of the Data Science Community, I organize community events, arrange industry
+                                    meetups and work to raise awareness of data science.
                                 </p>
                             </div>
                         </div>
@@ -351,20 +309,20 @@
                     <div>
                         <h2
                             class="text-3xl font-bold text-center mb-8 bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-600">
-                            Yetenek Haritası
+                            Skill Map
                         </h2>
 
                         <div id="skills-graph"
-                            class="w-full h-[450px] bg-slate-900 rounded-2xl shadow-inner border border-slate-700 relative overflow-hidden backdrop-blur-md">
+                            class="w-full h-[450px] bg-slate-950 rounded-2xl shadow-inner border border-slate-700 relative overflow-hidden backdrop-blur-md">
                             <!-- Canvas will be injected here -->
                         </div>
                     </div>
                 </div>
 
                 <!-- GitHub Stats Section -->
-                <div class="mt-20 border-t border-slate-100 pt-16">
+                <div class="mt-20 border-t border-slate-800 pt-16">
                     <h3
-                        class="text-2xl font-bold text-slate-800 mb-8 text-center flex items-center justify-center gap-2">
+                        class="text-2xl font-bold text-slate-100 mb-8 text-center flex items-center justify-center gap-2">
                         <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
                             <path fill-rule="evenodd"
                                 d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
@@ -376,7 +334,7 @@
                     <div class="flex flex-col items-center gap-8">
                         <!-- Contribution Heatmap -->
                         <div
-                            class="w-full overflow-x-auto flex justify-center p-4 bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                            class="w-full overflow-x-auto flex justify-center p-4 bg-slate-900 rounded-xl border border-slate-800 shadow-sm hover:shadow-md transition-shadow">
                             <img src="https://ghchart.rshah.org/2ea44f/Serdar1048" alt="GitHub Contributions"
                                 class="min-w-[700px]">
                         </div>
@@ -384,7 +342,7 @@
                         <!-- Language Breakdown -->
                         <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Serdar1048&theme=2077"
                             alt="Most Used Languages"
-                            class="rounded-xl shadow-sm border border-slate-100 bg-white block">
+                            class="rounded-xl shadow-sm border border-slate-800 bg-slate-900 block">
                     </div>
                 </div>
             </div>
@@ -392,21 +350,20 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="hidden min-h-screen pt-32 pb-20 bg-white">
+        <section id="contact" class="hidden min-h-screen pt-32 pb-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid lg:grid-cols-2 gap-16">
                     <!-- Contact Info -->
                     <div>
-                        <h2 class="text-4xl font-bold text-slate-900 mb-6">Bana Ulaşın 👋</h2>
-                        <p class="text-lg text-slate-600 mb-8">
-                            Projelerim hakkında konuşmak, iş birliği yapmak veya sadece merhaba demek için formu
-                            kullanabilirsiniz.
+                        <h2 class="text-4xl font-bold text-white mb-6">Get in Touch 👋</h2>
+                        <p class="text-lg text-slate-400 mb-8">
+                            Feel free to use the form to talk about my projects, collaborate, or just say hello.
                         </p>
 
                         <div class="space-y-6">
                             <div class="flex items-center gap-4">
                                 <div
-                                    class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-primary">
+                                    class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center text-primary">
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
@@ -414,61 +371,59 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-slate-900">Email</h4>
+                                    <h4 class="font-bold text-white">Email</h4>
                                     <a href="mailto:serdardedebas1@gmail.com"
-                                        class="text-slate-600 hover:text-primary">serdardedebas1@gmail.com</a>
+                                        class="text-slate-400 hover:text-primary">serdardedebas1@gmail.com</a>
                                 </div>
                             </div>
 
                             <div class="flex items-center gap-4">
                                 <div
-                                    class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-primary">
+                                    class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center text-primary">
                                     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                         <path
                                             d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                                     </svg>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-slate-900">LinkedIn</h4>
+                                    <h4 class="font-bold text-white">LinkedIn</h4>
                                     <a href="https://www.linkedin.com/in/serdar-dedeba%C5%9F/" target="_blank"
-                                        class="text-slate-600 hover:text-primary">Serdar Dedebaş</a>
+                                        class="text-slate-400 hover:text-primary">Serdar Dedebaş</a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Form -->
-                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200">
+                    <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800">
                         <form id="contact-form" action="https://formspree.io/f/xpwvedea" method="POST"
                             class="space-y-6">
                             <div>
-                                <label for="name" class="block text-sm font-medium text-slate-700 mb-2">İsim
-                                    Soyisim</label>
+                                <label for="name" class="block text-sm font-medium text-slate-200 mb-2">Full Name</label>
                                 <input type="text" name="name" id="name" required
-                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                                    placeholder="Adınız">
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 text-slate-100 placeholder-slate-500 border border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
+                                    placeholder="Your name">
                             </div>
 
                             <div>
-                                <label for="email" class="block text-sm font-medium text-slate-700 mb-2">Email
-                                    Adresi</label>
+                                <label for="email" class="block text-sm font-medium text-slate-200 mb-2">Email Address</label>
                                 <input type="email" name="email" id="email" required
-                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                                    placeholder="ornek@email.com">
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 text-slate-100 placeholder-slate-500 border border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
+                                    placeholder="you@example.com">
                                 <p id="email-error" class="hidden text-red-500 text-sm mt-1 animate-fade-in-up"></p>
                             </div>
 
                             <div>
                                 <label for="message"
-                                    class="block text-sm font-medium text-slate-700 mb-2">Mesajınız</label>
+                                    class="block text-sm font-medium text-slate-200 mb-2">Your Message</label>
                                 <textarea name="message" id="message" rows="4" required
-                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
-                                    placeholder="Mesajınızı buraya yazın..."></textarea>
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 text-slate-100 placeholder-slate-500 border border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none"
+                                    placeholder="Write your message here..."></textarea>
                             </div>
 
                             <button type="submit" id="form-submit-btn"
-                                class="w-full bg-slate-900 text-white font-bold py-4 rounded-xl hover:bg-primary transition-colors shadow-lg shadow-slate-900/20 flex justify-center items-center gap-2">
-                                <span>Gönder</span> 🚀
+                                class="w-full bg-slate-800 text-white font-bold py-4 rounded-xl hover:bg-primary transition-colors shadow-lg shadow-black/30 flex justify-center items-center gap-2">
+                                <span>Send</span> 🚀
                             </button>
                             <div id="form-status" class="hidden text-center p-3 rounded-lg text-sm font-medium"></div>
                         </form>
@@ -478,11 +433,11 @@
         </section>
 
         <!-- Portfolio Section -->
-        <section id="portfolio" class="py-20 bg-slate-100/50">
+        <section id="portfolio" class="hidden min-h-screen pt-28 pb-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
                     <div>
-                        <h2 class="text-3xl font-bold text-slate-900 mb-4">Projeler</h2>
+                        <h2 class="text-4xl font-bold text-white mb-4">Projects</h2>
 
                     </div>
 
@@ -496,8 +451,8 @@
                             </svg>
                         </div>
                         <input type="text" id="project-search"
-                            class="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm"
-                            placeholder="Proje ara...">
+                            class="block w-full pl-10 pr-3 py-2.5 border border-slate-800 rounded-xl leading-5 bg-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm"
+                            placeholder="Search projects...">
                     </div>
                 </div>
 
@@ -505,63 +460,63 @@
                 <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <!-- Skeleton Loading State (Shown while fetching) -->
                     <div
-                        class="project-skeleton bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-                        <div class="h-48 bg-slate-200 w-full animate-pulse"></div>
+                        class="project-skeleton bg-slate-900 rounded-2xl shadow-sm border border-slate-800 overflow-hidden">
+                        <div class="h-48 bg-slate-800 w-full animate-pulse"></div>
                         <div class="p-6">
-                            <div class="h-6 bg-slate-200 rounded w-3/4 mb-4 animate-pulse"></div>
+                            <div class="h-6 bg-slate-800 rounded w-3/4 mb-4 animate-pulse"></div>
                             <div class="space-y-2 mb-6">
-                                <div class="h-4 bg-slate-200 rounded w-full animate-pulse"></div>
-                                <div class="h-4 bg-slate-200 rounded w-5/6 animate-pulse"></div>
-                                <div class="h-4 bg-slate-200 rounded w-4/6 animate-pulse"></div>
+                                <div class="h-4 bg-slate-800 rounded w-full animate-pulse"></div>
+                                <div class="h-4 bg-slate-800 rounded w-5/6 animate-pulse"></div>
+                                <div class="h-4 bg-slate-800 rounded w-4/6 animate-pulse"></div>
                             </div>
                             <div class="flex gap-2 mb-6">
-                                <div class="h-6 w-16 bg-slate-200 rounded-full animate-pulse"></div>
-                                <div class="h-6 w-12 bg-slate-200 rounded-full animate-pulse"></div>
-                                <div class="h-6 w-20 bg-slate-200 rounded-full animate-pulse"></div>
+                                <div class="h-6 w-16 bg-slate-800 rounded-full animate-pulse"></div>
+                                <div class="h-6 w-12 bg-slate-800 rounded-full animate-pulse"></div>
+                                <div class="h-6 w-20 bg-slate-800 rounded-full animate-pulse"></div>
                             </div>
-                            <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-100">
-                                <div class="h-8 w-24 bg-slate-200 rounded-full animate-pulse"></div>
-                                <div class="h-8 w-8 bg-slate-200 rounded-full animate-pulse"></div>
+                            <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-800">
+                                <div class="h-8 w-24 bg-slate-800 rounded-full animate-pulse"></div>
+                                <div class="h-8 w-8 bg-slate-800 rounded-full animate-pulse"></div>
                             </div>
                         </div>
                     </div>
                     <div
-                        class="project-skeleton bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hidden md:block">
-                        <div class="h-48 bg-slate-200 w-full animate-pulse"></div>
+                        class="project-skeleton bg-slate-900 rounded-2xl shadow-sm border border-slate-800 overflow-hidden hidden md:block">
+                        <div class="h-48 bg-slate-800 w-full animate-pulse"></div>
                         <div class="p-6">
-                            <div class="h-6 bg-slate-200 rounded w-1/2 mb-4 animate-pulse"></div>
+                            <div class="h-6 bg-slate-800 rounded w-1/2 mb-4 animate-pulse"></div>
                             <div class="space-y-2 mb-6">
-                                <div class="h-4 bg-slate-200 rounded w-full animate-pulse"></div>
-                                <div class="h-4 bg-slate-200 rounded w-11/12 animate-pulse"></div>
-                                <div class="h-4 bg-slate-200 rounded w-3/4 animate-pulse"></div>
+                                <div class="h-4 bg-slate-800 rounded w-full animate-pulse"></div>
+                                <div class="h-4 bg-slate-800 rounded w-11/12 animate-pulse"></div>
+                                <div class="h-4 bg-slate-800 rounded w-3/4 animate-pulse"></div>
                             </div>
                             <div class="flex gap-2 mb-6">
-                                <div class="h-6 w-14 bg-slate-200 rounded-full animate-pulse"></div>
-                                <div class="h-6 w-16 bg-slate-200 rounded-full animate-pulse"></div>
+                                <div class="h-6 w-14 bg-slate-800 rounded-full animate-pulse"></div>
+                                <div class="h-6 w-16 bg-slate-800 rounded-full animate-pulse"></div>
                             </div>
-                            <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-100">
-                                <div class="h-8 w-24 bg-slate-200 rounded-full animate-pulse"></div>
-                                <div class="h-8 w-8 bg-slate-200 rounded-full animate-pulse"></div>
+                            <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-800">
+                                <div class="h-8 w-24 bg-slate-800 rounded-full animate-pulse"></div>
+                                <div class="h-8 w-8 bg-slate-800 rounded-full animate-pulse"></div>
                             </div>
                         </div>
                     </div>
                     <div
-                        class="project-skeleton bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hidden lg:block">
-                        <div class="h-48 bg-slate-200 w-full animate-pulse"></div>
+                        class="project-skeleton bg-slate-900 rounded-2xl shadow-sm border border-slate-800 overflow-hidden hidden lg:block">
+                        <div class="h-48 bg-slate-800 w-full animate-pulse"></div>
                         <div class="p-6">
-                            <div class="h-6 bg-slate-200 rounded w-2/3 mb-4 animate-pulse"></div>
+                            <div class="h-6 bg-slate-800 rounded w-2/3 mb-4 animate-pulse"></div>
                             <div class="space-y-2 mb-6">
-                                <div class="h-4 bg-slate-200 rounded w-full animate-pulse"></div>
-                                <div class="h-4 bg-slate-200 rounded w-4/5 animate-pulse"></div>
-                                <div class="h-4 bg-slate-200 rounded w-5/6 animate-pulse"></div>
+                                <div class="h-4 bg-slate-800 rounded w-full animate-pulse"></div>
+                                <div class="h-4 bg-slate-800 rounded w-4/5 animate-pulse"></div>
+                                <div class="h-4 bg-slate-800 rounded w-5/6 animate-pulse"></div>
                             </div>
                             <div class="flex gap-2 mb-6">
-                                <div class="h-6 w-18 bg-slate-200 rounded-full animate-pulse"></div>
-                                <div class="h-6 w-12 bg-slate-200 rounded-full animate-pulse"></div>
+                                <div class="h-6 w-18 bg-slate-800 rounded-full animate-pulse"></div>
+                                <div class="h-6 w-12 bg-slate-800 rounded-full animate-pulse"></div>
                             </div>
-                            <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-100">
-                                <div class="h-8 w-24 bg-slate-200 rounded-full animate-pulse"></div>
-                                <div class="h-8 w-8 bg-slate-200 rounded-full animate-pulse"></div>
+                            <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-800">
+                                <div class="h-8 w-24 bg-slate-800 rounded-full animate-pulse"></div>
+                                <div class="h-8 w-8 bg-slate-800 rounded-full animate-pulse"></div>
                             </div>
                         </div>
                     </div>
@@ -570,14 +525,14 @@
         </section>
 
         <!-- Blog Section -->
-        <section id="blog" class="hidden py-20 bg-slate-50 min-h-screen">
+        <section id="blog" class="hidden pt-28 pb-20 min-h-screen">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row justify-between items-start gap-8 mb-16">
                     <!-- Blog Title and Description -->
                     <div class="flex-1">
-                        <h2 class="text-4xl font-bold text-slate-900 mb-4">Blog</h2>
-                        <p class="text-lg text-slate-600">
-                            Veri bilimi, teknoloji ve kariyer üzerine paylaşımlarım.
+                        <h2 class="text-4xl font-bold text-white mb-4">Blog</h2>
+                        <p class="text-lg text-slate-400">
+                            My writings on data science, technology and career.
                         </p>
                     </div>
 
@@ -588,7 +543,7 @@
                             🇹🇷 Türkçe
                         </button>
                         <button onclick="setBlogPageLanguage('en')" id="blog-lang-btn-en"
-                            class="px-4 py-2 font-semibold text-sm rounded-lg border-2 border-slate-300 bg-white text-slate-700 transition-all hover:border-primary hover:shadow-lg">
+                            class="px-4 py-2 font-semibold text-sm rounded-lg border-2 border-slate-700 bg-slate-900 text-slate-200 transition-all hover:border-primary hover:shadow-lg">
                             🇺🇸 English
                         </button>
                     </div>
@@ -602,7 +557,7 @@
         </section>
 
         <!-- Report View Section -->
-        <section id="project-report" class="hidden min-h-screen bg-white pt-16 relative">
+        <section id="project-report" class="hidden min-h-screen pt-16 relative">
             <!-- Reading Progress Bar -->
             <div id="reading-progress-bar"
                 class="fixed top-0 left-0 h-[3px] bg-primary z-[60] w-0 transition-all duration-150 ease-out shadow-[0_0_10px_rgba(59,130,246,0.5)]">
@@ -610,33 +565,33 @@
 
             <!-- Report Nav -->
             <div
-                class="sticky top-16 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center gap-4 shadow-sm">
+                class="sticky top-16 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-800 px-4 py-3 flex items-center gap-4 shadow-sm">
                 <button onclick="navigateTo('portfolio')"
-                    class="flex items-center gap-2 text-slate-600 hover:text-primary transition-colors font-medium">
+                    class="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors font-medium">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M10 19l-7-7m0 0l7-7m-7 7h18">
                         </path>
                     </svg>
-                    Projelere Dön
+                    Back to Projects
                 </button>
-                <div class="h-6 w-px bg-slate-300 hidden md:block"></div>
-                <h2 id="report-title-top" class="text-lg font-bold text-slate-800 truncate max-w-md hidden md:block">
-                    Proje Başlığı</h2>
+                <div class="h-6 w-px bg-slate-700 hidden md:block"></div>
+                <h2 id="report-title-top" class="text-lg font-bold text-slate-100 truncate max-w-md hidden md:block">
+                    Project Title</h2>
                 <div class="ml-auto flex items-center gap-3">
                     <!-- Language Toggle Button -->
                     <button id="btn-lang-toggle" onclick="toggleReportLanguage()"
-                        class="hidden px-3 py-1.5 text-xs font-bold text-slate-600 bg-slate-100/50 border border-slate-200 rounded-lg hover:border-primary hover:text-primary transition-all flex items-center gap-1.5">
-                        <span class="text-xs">🇺🇸</span> English
+                        class="hidden px-3 py-1.5 text-xs font-bold text-slate-400 bg-slate-900/40 border border-slate-800 rounded-lg hover:border-primary hover:text-primary transition-all flex items-center gap-1.5">
+                        <span class="text-xs">🇹🇷</span> Türkçe
                     </button>
                     <a id="btn-report-view-code" href="#" target="_blank"
-                        class="px-4 py-2 text-sm bg-slate-800 text-white hover:bg-slate-900 rounded-lg transition-colors shadow-sm shadow-slate-500/30 whitespace-nowrap flex items-center gap-2">
+                        class="px-4 py-2 text-sm bg-slate-800 text-white hover:bg-slate-700 rounded-lg transition-colors shadow-sm shadow-black/30 whitespace-nowrap flex items-center gap-2">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path fill-rule="evenodd"
                                 d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
                                 clip-rule="evenodd"></path>
                         </svg>
-                        Kodu Görüntüle
+                        View Code
                     </a>
                 </div>
             </div>
@@ -644,8 +599,8 @@
             <div class="max-w-[1400px] mx-auto flex items-start">
                 <!-- Sidebar TOC -->
                 <aside
-                    class="hidden lg:block w-72 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto p-6 border-r border-slate-100">
-                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">İçindekiler</h3>
+                    class="hidden lg:block w-72 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto p-6 border-r border-slate-800">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Contents</h3>
                     <nav id="toc-container" class="space-y-1">
                         <!-- Javascript will inject links here -->
                     </nav>
@@ -654,21 +609,21 @@
                 <!-- Main Content -->
                 <main class="flex-1 min-w-0 px-4 py-8 md:px-6 md:py-12 lg:px-12 transition-all duration-300">
                     <div
-                        class="prose prose-slate max-w-4xl mx-auto prose-img:rounded-xl prose-img:shadow-md prose-headings:scroll-mt-20">
+                        class="prose prose-slate prose-invert max-w-4xl mx-auto prose-img:rounded-xl prose-img:shadow-md prose-headings:scroll-mt-20">
                         <!-- Report Header -->
                         <div class="mb-10 text-center">
                             <img id="report-image" src=""
-                                class="w-full h-48 md:h-80 object-cover rounded-xl shadow-lg mb-8 bg-slate-100"
+                                class="w-full h-48 md:h-80 object-cover rounded-xl shadow-lg mb-8 bg-slate-800"
                                 alt="Project Cover">
                             <h1 id="report-title"
-                                class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 break-words"></h1>
+                                class="text-3xl md:text-4xl font-extrabold text-white mb-4 break-words"></h1>
                         </div>
 
                         <!-- Content -->
                         <div id="report-content" class="markdown-body mt-8"></div>
 
                         <!-- Next Project -->
-                        <div id="next-project-container" class="mt-16 pt-8 border-t border-slate-100">
+                        <div id="next-project-container" class="mt-16 pt-8 border-t border-slate-800">
                             <!-- Injected by JS -->
                         </div>
                     </div>
@@ -677,7 +632,7 @@
         </section>
 
         <!-- Blog Report View Section -->
-        <section id="blog-report" class="hidden min-h-screen bg-white pt-16 relative">
+        <section id="blog-report" class="hidden min-h-screen pt-16 relative">
             <!-- Reading Progress Bar -->
             <div id="blog-reading-progress"
                 class="fixed top-0 left-0 h-[3px] bg-primary z-[60] w-0 transition-all duration-150 ease-out shadow-[0_0_10px_rgba(59,130,246,0.5)]">
@@ -685,21 +640,21 @@
 
             <!-- Blog Report Nav -->
             <div
-                class="sticky top-16 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center gap-4 shadow-sm">
+                class="sticky top-16 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-800 px-4 py-3 flex items-center gap-4 shadow-sm">
                 <button onclick="navigateTo('blog')"
-                    class="flex items-center gap-2 text-slate-600 hover:text-primary transition-colors font-medium">
+                    class="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors font-medium">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                     </svg>
-                    Blog'a Dön
+                    Back to Blog
                 </button>
-                <div class="h-6 w-px bg-slate-300 hidden md:block"></div>
+                <div class="h-6 w-px bg-slate-700 hidden md:block"></div>
                 <h2 id="blog-report-title-top"
-                    class="text-lg font-bold text-slate-800 truncate max-w-md hidden md:block">Blog Yazısı</h2>
+                    class="text-lg font-bold text-slate-100 truncate max-w-md hidden md:block">Blog Post</h2>
                 <div class="ml-auto flex items-center gap-3">
                     <button id="blog-btn-lang-toggle" onclick="toggleBlogLanguage()"
-                        class="px-3 py-1.5 text-xs font-bold text-slate-600 bg-slate-100/50 border border-slate-200 rounded-lg hover:border-primary hover:text-primary transition-all flex items-center gap-1.5">
+                        class="px-3 py-1.5 text-xs font-bold text-slate-400 bg-slate-900/40 border border-slate-800 rounded-lg hover:border-primary hover:text-primary transition-all flex items-center gap-1.5">
                         <span id="blog-lang-flag">🇺🇸</span> <span id="blog-lang-text">English</span>
                     </button>
                 </div>
@@ -708,8 +663,8 @@
             <div class="max-w-[1400px] mx-auto flex items-start">
                 <!-- Sidebar TOC -->
                 <aside
-                    class="hidden lg:block w-72 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto p-6 border-r border-slate-100">
-                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">İçindekiler</h3>
+                    class="hidden lg:block w-72 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto p-6 border-r border-slate-800">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Contents</h3>
                     <nav id="blog-toc-container" class="space-y-1">
                         <!-- JS will inject here -->
                     </nav>
@@ -717,19 +672,19 @@
 
                 <!-- Main Content -->
                 <main class="flex-1 min-w-0 px-4 py-8 md:px-6 md:py-12 lg:px-12">
-                    <div class="prose prose-slate max-w-4xl mx-auto prose-img:rounded-xl prose-img:shadow-md">
+                    <div class="prose prose-slate prose-invert max-w-4xl mx-auto prose-img:rounded-xl prose-img:shadow-md">
                         <div class="mb-10 text-center">
                             <img id="blog-report-image" src=""
-                                class="w-full h-48 md:h-80 object-cover rounded-xl shadow-lg mb-8 bg-slate-100"
+                                class="w-full h-48 md:h-80 object-cover rounded-xl shadow-lg mb-8 bg-slate-800"
                                 alt="Blog Cover">
-                            <div id="blog-report-date" class="text-sm font-medium text-slate-500 mb-2"></div>
+                            <div id="blog-report-date" class="text-sm font-medium text-slate-400 mb-2"></div>
                             <h1 id="blog-report-title"
-                                class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 break-words"></h1>
+                                class="text-3xl md:text-5xl font-extrabold text-white mb-4 break-words"></h1>
                         </div>
                         <div id="blog-report-content" class="markdown-body prose-headings:scroll-mt-24"></div>
 
                         <!-- Next Blog Navigation -->
-                        <div id="next-blog-container" class="mt-16 pt-8 border-t border-slate-100"></div>
+                        <div id="next-blog-container" class="mt-16 pt-8 border-t border-slate-800"></div>
                     </div>
                 </main>
             </div>
@@ -737,10 +692,10 @@
 
         <!-- Mobile TOC Drawer -->
         <div id="mobile-toc-drawer"
-            class="fixed inset-y-0 left-0 w-64 bg-white z-[120] transform -translate-x-full transition-transform duration-300 ease-in-out lg:hidden shadow-2xl flex flex-col">
-            <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-                <h3 class="font-bold text-slate-800">İçindekiler</h3>
-                <button onclick="toggleMobileTOC()" class="text-slate-500 hover:text-red-500 transition-colors">
+            class="fixed inset-y-0 left-0 w-64 bg-slate-900 z-[120] transform -translate-x-full transition-transform duration-300 ease-in-out lg:hidden shadow-2xl flex flex-col">
+            <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950">
+                <h3 class="font-bold text-slate-100">Contents</h3>
+                <button onclick="toggleMobileTOC()" class="text-slate-400 hover:text-red-500 transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
                         </path>
@@ -767,16 +722,16 @@
         <div id="custom-modal"
             class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm opacity-0 transition-opacity duration-300">
             <div
-                class="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden transform scale-95 transition-transform duration-300">
+                class="bg-slate-900 rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden transform scale-95 transition-transform duration-300">
                 <div class="p-6 text-center">
                     <div id="modal-icon-container"
                         class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center">
                         <!-- Icon injected by JS -->
                     </div>
-                    <h3 id="modal-title" class="text-xl font-bold text-slate-900 mb-2">Başlık</h3>
-                    <p id="modal-message" class="text-slate-600">Mesaj içeriği buraya gelecek.</p>
+                    <h3 id="modal-title" class="text-xl font-bold text-white mb-2">Title</h3>
+                    <p id="modal-message" class="text-slate-400">Message content goes here.</p>
                 </div>
-                <div id="modal-footer" class="p-4 bg-slate-50 flex gap-3">
+                <div id="modal-footer" class="p-4 bg-slate-950 flex gap-3">
                     <!-- Buttons injected by JS -->
                 </div>
             </div>
@@ -785,7 +740,7 @@
         <!-- Toast Notifications Container -->
         <div id="toast-container" class="fixed bottom-6 right-6 z-[110] space-y-3"></div>
 
-        <script src="script.js?v=29"></script>
+        <script src="script.js?v=31"></script>
 </body>
 
 </html>
