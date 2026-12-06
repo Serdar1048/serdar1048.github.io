@@ -48,6 +48,27 @@
     border-color: #334155 !important;
 }
 
+.markdown-body ul {
+    list-style: disc;
+}
+
+.markdown-body ol {
+    list-style: decimal;
+}
+
+.markdown-body li::marker {
+    color: #3b82f6;
+}
+
+/* Image caption: an italic line right after an image */
+.markdown-body p > img + br + em {
+    display: block;
+    margin-top: -1.75rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
 .markdown-body hr {
     background-color: #1e293b !important;
 }

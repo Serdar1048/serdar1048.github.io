@@ -782,7 +782,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         reportTitle.textContent = project.title;
-        reportImage.src = project.image;
+        if (project.image) {
+            reportImage.src = project.image;
+            reportImage.style.removeProperty('display');
+        } else {
+            reportImage.removeAttribute('src');
+            reportImage.style.setProperty('display', 'none', 'important');
+        }
 
         // Add GitHub Markdown Style Class
         reportContent.classList.add('markdown-body');
